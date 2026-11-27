@@ -1,0 +1,41 @@
+From 191b2c409af69d6f5f48a1731d4e55ead0bdc0d0 Mon Sep 17 00:00:00 2001
+From: Matthew Weber <matthew.l.weber@gmail.com>
+Date: Fri, 27 Nov 2026 03:35:37 +0000
+Subject: [PATCH v3 0/4] Documentation: Add kernel tailoring guide
+
+Hi all,
+
+This series adds workload tracing, kernel-tailoring documentation, and a
+kernel-sloc helper for measuring configured kernel builds. Patch 5 contains
+the fork-only Pages workflow and patch 6 contains the fork-only test harness;
+neither is part of the four-patch upstream series.
+
+Changes in v3:
+  - Rename kernel-minimization.rst to kernel-tailoring.rst.
+  - Keep the pure-Python kernel-sloc implementation in patch 2.
+  - Keep tests in fork-only patch 6.
+  - Keep the Pages workflow and local Ubuntu instructions in fork-only patch 5.
+  - Start the iteration walkthrough bottom-up from tinyconfig, with top-down
+    and the two-base choice referenced by the separate trimmed-build guide.
+
+
+Matthew Weber (4):
+  Documentation: kcov: clarify coverage example
+  scripts: Add kernel-sloc helper script
+  Documentation: admin-guide: Update workload tracing guide
+  Documentation: admin-guide: Add kernel tailoring guide
+
+ Documentation/admin-guide/index.rst           |   1 +
+ .../admin-guide/kernel-tailoring.rst          | 443 +++++++++++++++
+ .../quickly-build-trimmed-linux.rst           |   4 +-
+ .../admin-guide/workload-tracing.rst          | 139 ++++-
+ Documentation/dev-tools/kcov.rst              |  44 +-
+ MAINTAINERS                                   |  13 +
+ scripts/kernel-sloc                           | 520 ++++++++++++++++++
+ 7 files changed, 1153 insertions(+), 11 deletions(-)
+ create mode 100644 Documentation/admin-guide/kernel-tailoring.rst
+ create mode 100755 scripts/kernel-sloc
+
+-- 
+2.55.0
+
